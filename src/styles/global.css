@@ -399,15 +399,15 @@ pre code {
 }
 
 .remote-image-block .remote-image-block__img,
-.remote-image-block :global(picture),
-.remote-image-block :global(picture img) {
+.remote-image-block picture,
+.remote-image-block picture img {
   display: block;
   width: 100%;
   max-width: min(100%, 42rem);
   margin-inline: auto;
 }
 
-.remote-image-block :global(picture img),
+.remote-image-block picture img,
 .remote-image-block .remote-image-block__img {
   height: auto;
   border-radius: var(--border-radius-md);

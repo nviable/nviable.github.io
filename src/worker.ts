@@ -1,16 +1,12 @@
-import { App } from 'astro/app';
 import { handle } from '@astrojs/cloudflare/handler';
-import type { SSRManifest } from 'astro';
 import { fetchAppleStock, recordStockCheckToD1 } from './lib/stockChecker';
 
-export function createExports(manifest: SSRManifest) {
-  const app = new App(manifest);
+export default {
+  fetch(request: Request, env: any, context: any) {
+    return handle(request, env, context);
+  },
 
-  const fetch = async (request: any, env: any, context: any) => {
-    return await handle(manifest, app, request, env, context);
-  };
-
-  const scheduled = async (_controller: any, env: any, context: any) => {
+  scheduled(_controller: any, env: any, context: any) {
     context.waitUntil(
       (async () => {
         try {
@@ -23,9 +19,5 @@ export function createExports(manifest: SSRManifest) {
         }
       })()
     );
-  };
-
-  return {
-    default: { fetch, scheduled },
-  };
-}
+  },
+};

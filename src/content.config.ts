@@ -18,12 +18,13 @@
  * @module content.config
  */
 
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 const projectArtifactEntry = z.object({
   label: z.string(),
-  url: z.string().url(),
+  url: z.url(),
   type: z.enum(['demo', 'code', 'dataset', 'paper', 'website', 'other']),
 });
 
@@ -90,15 +91,15 @@ const projectsCollection = defineCollection({
  */
 const timelineExtrasSchema = z.object({
   /** Primary link (event site, venue, article, etc.) */
-  url: z.string().url().optional(),
+  url: z.url().optional(),
   duration: z.string().optional(),
   topics: z.array(z.string()).optional(),
-  slides: z.string().url().optional(),
-  video: z.string().url().optional(),
+  slides: z.url().optional(),
+  video: z.url().optional(),
   featured: z.boolean().default(false),
-  relatedPresentation: z.string().url().optional(),
-  relatedPaper: z.string().url().optional(),
-  relatedArticle: z.string().url().optional(),
+  relatedPresentation: z.url().optional(),
+  relatedPaper: z.url().optional(),
+  relatedArticle: z.url().optional(),
   /** Optional thumbnail image for media cards */
   thumbnail: z.string().optional(),
   /** Optional short badge label for media cards (e.g. 'fact check', 'interview', 'explainer') */
@@ -121,7 +122,7 @@ const publicationsCollection = defineCollection({
     year: z.number(),
     /** Venue tier (e.g. CORE A*); drives highlight styling on the publications list */
     quality: z.string().optional(),
-    url: z.string().url().optional(),
+    url: z.url().optional(),
     tags: z.array(z.string()).optional(),
     /** Publication status — drives a status badge. Defaults to published. */
     status: z.enum(['published', 'inSubmission', 'inPreparation', 'underReview']).optional(),
@@ -177,7 +178,7 @@ const journeyCollection = defineCollection({
       /** Optional location (city, country, or "Online") */
       location: z.string().optional(),
     })
-    .merge(timelineExtrasSchema),
+    .extend(timelineExtrasSchema.shape),
 });
 
 /**
@@ -242,7 +243,7 @@ const speakingCollection = defineCollection({
       /** Audience-facing category — shared with the journey collection for unified /journey filters. */
       type: z.enum(['conference', 'teaching', 'milestone', 'media', 'engagement']),
     })
-    .merge(timelineExtrasSchema),
+    .extend(timelineExtrasSchema.shape),
 });
 
 /**

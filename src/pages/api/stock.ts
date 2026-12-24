@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { env as workerEnv } from 'cloudflare:workers';
 import {
   fetchAppleStock,
   recordStockCheckToD1,
@@ -8,10 +9,10 @@ import {
 
 export const prerender = false;
 
-export const GET: APIRoute = async ({ request, locals }) => {
+export const GET: APIRoute = async ({ request }) => {
   const url = new URL(request.url);
   const action = url.searchParams.get('action');
-  const env = (locals as any)?.runtime?.env;
+  const env = (workerEnv ?? {}) as CloudflareEnv;
   const db = env?.DB;
   const webhookUrl = env?.RESTOCK_WEBHOOK_URL;
 

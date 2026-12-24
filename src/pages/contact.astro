@@ -13,9 +13,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SEO from '../components/SEO.astro';
 import { cvPdfPath, siteConfig } from '../config';
 import { pagesConfig } from '../pages.config';
+import { env as workerEnv } from 'cloudflare:workers';
 
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
-const env = (Astro.locals as any)?.runtime?.env ?? {};
+const env = (workerEnv ?? {}) as CloudflareEnv;
 const mailerConfigured = Boolean(env.CONTACT_MAILER);
 
 const TOPICS = [
